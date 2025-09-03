@@ -1,30 +1,42 @@
-# Oder Aggregator Service
+# Order Aggregator Service
 
 ## Overview
 Spring Boot-based REST API for aggregating orders. Includes real-time aggregation, Redis caching, Kafka streaming, JWT security, and Prometheus observability.
 
 ## Features
-- Create, update and view oders
-- Real-time popular items and daily revenue aggregation
-- Kafka-based streaming
-- Redis Caching for fast aggregation queries
-- JWT based security
-- Docker compose for PostgresSQL, Kafak and Redis
+- Create, update, and view orders  
+- Real-time popular items and daily revenue aggregation  
+- Kafka-based streaming for order events  
+- Redis caching for fast aggregation queries  
+- JWT-based security for APIs  
+- Docker Compose setup for PostgreSQL, Kafka, and Redis  
 
 ## Prerequisites
-- Java 17+
-- Maven 3.8+
-- Docker & Docker Compose
+- Java 17+  
+- Maven 3.8+  
+- Docker & Docker Compose  
 
 ## Running Locally
-1. Start docker service
-    docker-compose up -d
-2. Run as Spring boot application
-    mvn spring-boot:run
-3. TEST APIs
-    - POST/Orders -> Add orders
-    - GET/aggregate/popular-items
-    - Get/aggregate/daily-revenue
+1. Start Docker services:
+   ```bash
+   docker-compose up -d
+Run the Spring Boot application:
 
-## Metrics
-- Prometheus endpoints: htt://localhost:8080/actuator/prometheus
+bash
+Copy code
+mvn spring-boot:run
+Test APIs:
+
+POST /orders → Add new orders
+
+GET /aggregate/popular-items → Get popular items
+
+GET /aggregate/daily-revenue → Get daily revenue
+
+Metrics
+Prometheus endpoint: http://localhost:8080/actuator/prometheus
+
+Notes
+Ensure Kafka, Redis, and PostgreSQL services are running via Docker before starting the application.
+
+JWT token is required for all secured endpoints.
